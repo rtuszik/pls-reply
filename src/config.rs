@@ -2,6 +2,7 @@
 //! On first run, write the example config and stop.
 
 use std::io::Write;
+use std::num::NonZeroI32;
 use std::path::{Path, PathBuf};
 use std::{env, fs};
 
@@ -94,7 +95,7 @@ pub struct ScanConfig {
     #[serde(default = "default_scan_command")]
     pub command: Vec<String>,
     #[serde(default = "default_leak_exit_code")]
-    pub leak_exit_code: i32,
+    pub leak_exit_code: NonZeroI32,
 }
 
 impl Default for ScanConfig {
@@ -121,8 +122,8 @@ fn default_scan_command() -> Vec<String> {
     .to_vec()
 }
 
-fn default_leak_exit_code() -> i32 {
-    42
+fn default_leak_exit_code() -> NonZeroI32 {
+    const { NonZeroI32::new(42).unwrap() }
 }
 
 fn default_true() -> bool {
@@ -235,7 +236,7 @@ system = "ask prompt"
         let scan = &config.commit.scan;
         assert!(!scan.enabled);
         assert_eq!(scan.command[..2], ["betterleaks", "stdin"]);
-        assert_eq!(scan.leak_exit_code, 42);
+        assert_eq!(scan.leak_exit_code.get(), 42);
     }
 
     #[test]
@@ -247,7 +248,16 @@ system = "ask prompt"
         let scan = &config.commit.scan;
         assert!(scan.enabled);
         assert_eq!(scan.command, ["gitleaks", "stdin"]);
-        assert_eq!(scan.leak_exit_code, 1);
+        assert_eq!(scan.leak_exit_code.get(), 1);
+    }
+
+    #[test]
+    fn zero_leak_exit_code_is_rejected() {
+        let text = format!("{BASE_CONFIG}\n[commit.scan]\nleak_exit_code = 0\n");
+        let error = toml::from_str::<Config>(&text).unwrap_err();
+        let message = error.to_string();
+        assert!(message.contains("leak_exit_code = 0"), "{message}");
+        assert!(message.contains("nonzero"), "{message}");
     }
 
     #[test]

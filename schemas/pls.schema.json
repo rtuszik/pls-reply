@@ -97,8 +97,9 @@
                             ]
                         },
                         "leak_exit_code": {
-                            "description": "Scanner exit code that means secrets were found. Any other non-zero exit code is an error.",
+                            "description": "Scanner exit code that means secrets were found. Must not be 0. Any other non-zero exit code is an error.",
                             "type": "integer",
+                            "not": { "const": 0 },
                             "default": 42
                         }
                     }

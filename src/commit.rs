@@ -109,7 +109,7 @@ pub fn scan(diff: &[u8], config: &ScanConfig) -> Result<()> {
             }
             Err(error) => Err(error).context("writing staged diff to secret scanner"),
         },
-        Some(code) if code == config.leak_exit_code => {
+        Some(code) if code == config.leak_exit_code.get() => {
             let mut stderr = io::stderr().lock();
             stderr.write_all(&output.stdout).ok();
             stderr.write_all(&output.stderr).ok();
@@ -209,7 +209,7 @@ mod tests {
         ScanConfig {
             enabled: true,
             command: command.iter().map(|arg| arg.to_string()).collect(),
-            leak_exit_code: 42,
+            leak_exit_code: std::num::NonZeroI32::new(42).unwrap(),
         }
     }
 
