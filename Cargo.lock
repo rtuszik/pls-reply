@@ -1218,7 +1218,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1437,7 +1437,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2077,27 +2077,26 @@ dependencies = [
 
 [[package]]
 name = "usage-argv"
-version = "6.12.1"
+version = "8.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "95e0e816704b1c059bade81820deb21681403e303b7b1b43f7d103ccca52a561"
+checksum = "733d81d8b4e7788462e664acaa6c48b75c5e60078bcb7ca491291996d41d7200"
 
 [[package]]
 name = "usage-derive"
-version = "6.12.1"
+version = "8.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9449158af608b02af78037717ff5e4a36a9f2c82dbadcff7e5fd2e2d84df959d"
+checksum = "0999b5f5e45fd85cd3ba0b7552b12c82755f944e7430eadb1ae5fb27ada3ac7b"
 dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.3",
- "toml",
 ]
 
 [[package]]
 name = "usage-rs"
-version = "6.12.1"
+version = "8.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c296fe5806b82d0d80374bb56ccd31cd9fe5c49b4b0e5683de6231416bd976d"
+checksum = "b8e57e0911a7cb55e202f21ad1ce4e43a6c417fa4e037dd7d77f97aa622e1014"
 dependencies = [
  "usage-argv",
  "usage-derive",
@@ -2265,7 +2264,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
